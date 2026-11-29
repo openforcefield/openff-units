@@ -131,11 +131,10 @@ jobs:
             echo "Expected exactly one wheel, found ${#wheels[@]}"
             exit 1
           fi
-          python -m pip install "${wheels[0]}"
+          python -m pip install "${wheels[0]}[test]"
 
           # this dummy package is part of the testing infra
           python -m pip install downstream_dummy/
-          python -m pip install -r devtools/test-requirements.txt
 
       - name: Verify installed wheel version
         env:
