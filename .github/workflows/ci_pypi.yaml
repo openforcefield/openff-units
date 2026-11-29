@@ -77,7 +77,7 @@ jobs:
 
     - name: Optionally install OpenMM from PyPI
       if: ${{ matrix.install-source == 'pypi' && matrix.openmm == 'true' }}
-      run: pip install "openmm ~=8.3"
+      run: pip install "openmm ~=8.3,<8.7"
 
     - name: Verify OpenMM is not installed when not expected (PyPI)
       if: ${{ matrix.install-source == 'pypi' && matrix.openmm == 'false' }}
