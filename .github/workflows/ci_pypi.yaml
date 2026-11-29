@@ -69,8 +69,6 @@ jobs:
       if: ${{ matrix.install-source == 'pypi' }}
       run: |
         python -m pip install \
-            --index-url https://test.pypi.org/simple/ \
-            --extra-index-url https://pypi.org/simple/ \
             pint~=${{ matrix.pint-version }} \
             -e ."[test,typing]" downstream_dummy/
 
