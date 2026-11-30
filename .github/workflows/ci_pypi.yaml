@@ -62,7 +62,7 @@ jobs:
 
     - name: Setup Python
       if: ${{ matrix.install-source == 'pypi' }}
-      uses: actions/setup-python@v7
+      uses: actions/setup-python@v7.1.0
       with:
         python-version: ${{ matrix.python-version }}
 
