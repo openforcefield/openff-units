@@ -21,7 +21,7 @@ jobs:
     strategy:
       matrix:
         install-source: [pypi]
-        os: [macos-latest, ubuntu-latest]
+        os: ${{ fromJSON(github.event_name == 'schedule' && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
         openmm: ["false"]
         python-version: ["3.12", "3.13", "3.14"]
         pint-version: ["0.25", "0.26"]
