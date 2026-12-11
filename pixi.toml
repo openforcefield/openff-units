@@ -26,7 +26,7 @@ openff-units = { path = ".", editable = true}
 openff-units-downstream-dummy = { path = "downstream_dummy/" }
 
 [feature.pydantic.pypi-dependencies]
-pydantic = "==2.13.*"
+pydantic = ">=2.13,<2.15"
 
 [feature.test.dependencies]
 pytest = "*"
