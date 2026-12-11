@@ -54,7 +54,7 @@ jobs:
 
     - name: Install package via PyPI
       run: |
-        python -m pip install -e ."[test,typing]" downstream_dummy/
+        python -m pip install -e ."[test,typing]" downstream_dummy/ "pint==${{ matrix.pint-version }}.*"
 
     - name: Optionally install Pydantic from PyPI
       if: ${{ matrix.pydantic == 'true' }}
