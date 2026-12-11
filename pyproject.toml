@@ -25,7 +25,8 @@ dependencies = [
   "openff-utilities>=0.1.3",
   "pint>=0.25,<0.27",
 ]
-optional-dependencies.pydantic = [ "pydantic==2.13.*" ]
+# pip doesn't really handle transitive dependencies
+optional-dependencies.pydantic = [ "pydantic>=2.13,<2.15" ]
 optional-dependencies.test = [
   # "openmm", add back when wheels are more reliable
   "pytest",
