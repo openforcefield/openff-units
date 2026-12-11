@@ -27,6 +27,7 @@ dependencies = [
 ]
 optional-dependencies.pydantic = [ "pydantic==2.13.*" ]
 optional-dependencies.test = [
+  # "openmm", add back when wheels are more reliable
   "pytest",
   "pytest-cov",
   "pytest-randomly",
