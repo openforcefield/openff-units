@@ -9,7 +9,11 @@ Releases follow versioning as described in
 
 Please note that all releases prior to a version 1.0.0 are considered pre-releases and many API changes will come before a stable release.
 
-## Current development
+## 0.5.0
+
+* #207 Bump supported Pint versions to 0.25-0.26
+* #210 Support Python 3.15
+* #215 Add tooling for distribution on PyPI
 
 ## 0.4.0
 
