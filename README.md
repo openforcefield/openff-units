@@ -128,6 +128,28 @@ array([[-7.8900e-02, -1.9800e-02, -0.0000e+00],
 >>> type(converted.m) # doctest: +SKIP
 <class 'numpy.ndarray'> 
 ```
+
+In the other direction, `to_openmm` converts an array-backed `Quantity` into an `openmm.unit.Quantity` wrapping a NumPy array. Some OpenMM APIs (such as `openmm.app.Modeller` position lists) expect a list of `openmm.Vec3` objects instead; you can convert the result by unpacking each `(x, y, z)` row into a `Vec3`:
+
+```python3
+>>> import numpy as np
+>>> from openmm import Vec3, unit as openmm_unit
+>>> from openff.units import Quantity
+>>> from openff.units.openmm import to_openmm
+>>> positions = Quantity(np.array([[0.0, 0.1, 0.2], [0.3, 0.4, 0.5]]), "nanometer")
+>>> openmm_positions = to_openmm(positions)
+>>> vec3_positions = openmm_unit.Quantity(
+...     [Vec3(*xyz) for xyz in openmm_positions.value_in_unit(openmm_positions.unit).tolist()],
+...     openmm_positions.unit,
+... )
+>>> vec3_positions
+[Vec3(x=0.0, y=0.1, z=0.2), Vec3(x=0.3, y=0.4, z=0.5)] nm
+>>> type(vec3_positions)
+<class 'openmm.unit.quantity.Quantity'>
+>>> type(vec3_positions._value[0])
+<class 'openmm.vec3.Vec3'>
+
+```
 #### Dealing with multiple unit packages
 
 You may find yourself needing to normalize a quantity to a particular unit package, while accepting inputs from either `openff.units` or `openmm.unit`. The [`ensure_quantity`] function simplifies this. It takes as arguments a quantity object from either unit solution and a string (`"openff"` or `"openmm"`) indicating the desired unit type, and returns a quantity from that package. If the quantity argument is already the requested type, the function short-circuits, so it should not introduce substantial overhead compared to simply requiring the target quantity type.
